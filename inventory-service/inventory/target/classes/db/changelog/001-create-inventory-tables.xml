@@ -1,0 +1,29 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+
+    <changeSet id="1" author="chethan">
+        <createTable tableName="inventory_batch">
+            <column name="batch_id" type="BIGINT"  autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="product_id" type="BIGINT"/>
+            <column name="product_name" type="VARCHAR(100)"/>
+            <column name="quantity" type="INT"/>
+            <column name="expiry_date" type="DATE"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3" author="chethan">
+        <sql>
+            ALTER TABLE inventory_batch
+            ALTER COLUMN batch_id RESTART WITH (
+            SELECT MAX(batch_id) + 1 FROM inventory_batch
+            );
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>
